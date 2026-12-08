@@ -1,40 +1,73 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Virtual Tour Baruppu' — Toraja Cultural Heritage in 360°
 
-## Getting Started
+An interactive 360° virtual tour of Baruppu', North Toraja, showcasing local traditions such as **Ma'nene'** and **Mangrara Banua**. Built for the **North Toraja Tourism Office (Dinas Pariwisata Toraja Utara)**.
 
-First, run the development server:
+Visitors can explore panoramic locations and click on hotspots to learn about each tradition. Administrators manage the panoramas, hotspots and visitor testimonials from a dashboard, without touching code.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+**Public site**
+- 360° panorama viewer (Panolens.js + Three.js) with auto-rotate and navigation between locations
+- Clickable info hotspots placed in 3D space (x/y/z), each linked to a cultural tradition
+- Visitor testimonials
+- Light and dark mode, responsive layout, Framer Motion animations
+
+**Admin dashboard**
+- JWT-based admin login
+- CRUD for panoramas, including image upload and display order
+- CRUD for traditions/hotspots and their position inside a panorama
+- Testimonial moderation
+- Dashboard statistics (Recharts)
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| Frontend | Next.js 14 (Pages Router), React 18, TypeScript, Tailwind CSS, Framer Motion |
+| 3D / 360° | Three.js, Panolens.js |
+| Backend | Next.js API Routes, Formidable (file upload), JSON Web Token |
+| Database | MySQL (`mysql2`) |
+
+## Project structure
+
+```
+src/
+├─ pages/
+│  ├─ index.tsx            # landing page
+│  ├─ tour.tsx             # 360° viewer + hotspots
+│  ├─ testimoni.tsx        # visitor testimonials
+│  ├─ admin/               # login, dashboard, panorama, tradisi, testimoni
+│  └─ api/                 # REST endpoints (panorama, tradisi, testimoni, admin)
+├─ components/             # Navbar, AdminNavbar, Loader
+├─ context/ThemeContext.tsx
+└─ lib/db.ts               # MySQL connection pool
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+Requirements: Node.js 18+ and MySQL.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+git clone https://github.com/aybs13/Virtual_tour-js.git
+cd Virtual_tour-js
+npm install
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+1. Create a MySQL database named `db_wisata` with the tables `tb_panorama`, `tb_tradisi`, `tb_dokumentasi`, `testimoni` and `admin`.
+2. Adjust the connection settings in `src/lib/db.ts`.
+3. Start the dev server:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run dev   # http://localhost:3000
+```
 
-## Learn More
+## Roadmap
 
-To learn more about Next.js, take a look at the following resources:
+- [ ] Move database credentials and the JWT secret into environment variables (`.env.local`)
+- [ ] Hash admin passwords with bcrypt (the dependency is already installed)
+- [ ] Add a SQL schema / seed file to make setup one command
+- [ ] Deploy a public demo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+**Ayub Rantesalu** — [GitHub](https://github.com/aybs13) · ayubrantesalu7@gmail.com
