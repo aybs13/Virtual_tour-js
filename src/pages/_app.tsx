@@ -1,29 +1,18 @@
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/fraunces";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import { Poppins } from "next/font/google";
-import { useEffect, useState } from "react";
-
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600", "700"] });
+import Head from "next/head";
 
 export default function App({ Component, pageProps }: AppProps) {
-  const [darkMode, setDarkMode] = useState(false);
-
-  useEffect(() => {
-    const savedMode = localStorage.getItem("darkMode") === "true";
-    setDarkMode(savedMode);
-    document.documentElement.classList.toggle("dark", savedMode);
-  }, []);
-
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem("darkMode", String(newMode));
-    document.documentElement.classList.toggle("dark", newMode);
-  };
-
   return (
-    <main className={poppins.className}>
-      <Component {...pageProps} toggleDarkMode={toggleDarkMode} darkMode={darkMode} />
-    </main>
+    <>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Virtual Tour Baruppu&apos; · Tradisi Toraja 360°</title>
+        <meta name="description" content="Tur virtual 360° tradisi budaya Baruppu', Toraja Utara: Ma'nene', Tongkonan, dan ritual adat dalam panorama interaktif." />
+      </Head>
+      <Component {...pageProps} />
+    </>
   );
 }

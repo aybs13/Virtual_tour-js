@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/components/AdminNavbar";
 import { Toaster } from "react-hot-toast";
@@ -20,7 +19,7 @@ interface Stats {
 
 export default function Dashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
-  const COLORS = ["#fbbf24", "#f59e0b", "#f97316", "#ef4444", "#e11d48"];
+  const COLORS = ["#9b2226", "#d4a03a", "#b45309", "#57534e", "#a8a29e"];
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -58,28 +57,25 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-black">
+    <div className="min-h-screen bg-[#faf7f2] dark:bg-[#120d0b]">
       <Toaster />
       <AdminNavbar />
 
       <div className="max-w-6xl mx-auto mt-10 p-5 bg-white dark:bg-gray-800 rounded-xl shadow-lg">
         <h1 className="text-3xl font-bold text-center text-pink-600 dark:text-pink-400 mb-6">
-          📊 Dashboard Admin
+          Dashboard
         </h1>
 
         {/* Statistik Cepat */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           {[
-            { label: "Tradisi", value: stats.tradisi, from: "pink", to: "purple" },
-            { label: "Panorama", value: stats.panorama, from: "indigo", to: "purple" },
-            { label: "Testimoni", value: stats.testimoni, from: "yellow", to: "pink" },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className={`bg-gradient-to-r from-${item.from}-500 to-${item.to}-500 text-white rounded-xl p-4 text-center shadow hover:scale-105 transition duration-200`}
-            >
-              <h2 className="text-lg font-bold">{item.label}</h2>
-              <p className="text-3xl font-extrabold">{item.value}</p>
+            { label: "Tradisi", value: stats.tradisi, cls: "bg-toraja-600" },
+            { label: "Panorama", value: stats.panorama, cls: "bg-ink" },
+            { label: "Testimoni", value: stats.testimoni, cls: "bg-ochre-500" },
+          ].map((item) => (
+            <div key={item.label} className={`${item.cls} rounded-xl p-5 text-white shadow`}>
+              <p className="text-sm font-semibold uppercase tracking-wider text-white/75">{item.label}</p>
+              <p className="mt-1 font-display text-4xl font-bold">{item.value}</p>
             </div>
           ))}
         </div>
@@ -99,7 +95,7 @@ export default function Dashboard() {
                   cx="50%"
                   cy="50%"
                   outerRadius={80}
-                  label={(entry) => `${entry.rating}⭐`}
+                  label={(entry) => `${entry.name}★`}
                 >
                   {stats.ratingCount.map((_, index) => (
                     <Cell
@@ -108,7 +104,7 @@ export default function Dashboard() {
                     />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value: number, name: string) => [`${value} pengguna`, `Rating ${name}⭐`]} />
+                <Tooltip formatter={(value, name) => [`${value} pengguna`, `Rating ${name}★`]} />
               </PieChart>
             </ResponsiveContainer>
           ) : (

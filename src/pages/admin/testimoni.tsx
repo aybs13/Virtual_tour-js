@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/components/AdminNavbar";
 import toast, { Toaster } from "react-hot-toast";
@@ -17,21 +16,9 @@ export default function AdminTestimoni() {
   const [editFeedback, setEditFeedback] = useState<{ [key: number]: string }>({});
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      toast.error("Silakan login dulu!");
-      setTimeout(() => {
-        window.location.href = "/admin/login";
-      }, 800);
-    } else {
-      fetchTestimoni();
-    }
-  }, []);
-
   const fetchTestimoni = async () => {
     try {
-      const res = await fetch("/api/testimoni");
+      const res = await fetch("/api/testimoni?limit=50");
       const data = await res.json();
       setTestimoni(Array.isArray(data) ? data : data.data || []);
     } catch {
@@ -40,6 +27,10 @@ export default function AdminTestimoni() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchTestimoni();
+  }, []);
 
   const handleFeedback = async (id: number) => {
     const feedback_admin = editFeedback[id];
@@ -71,7 +62,7 @@ export default function AdminTestimoni() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-black">
+    <div className="min-h-screen bg-[#faf7f2] dark:bg-[#120d0b]">
       <Toaster />
       <AdminNavbar />
 
@@ -93,11 +84,9 @@ export default function AdminTestimoni() {
               >
                 <div className="flex justify-between items-start gap-4">
                   <div className="flex gap-4">
-                    <img
-                      src={`https://api.dicebear.com/7.x/initials/svg?seed=${t.nama}`}
-                      alt={t.nama}
-                      className="w-14 h-14 rounded-full border border-white shadow"
-                    />
+                    <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-toraja-600 text-lg font-bold text-white">
+                      {t.nama.trim().charAt(0).toUpperCase()}
+                    </div>
                     <div className="space-y-1">
                       <h3 className="text-lg font-semibold text-pink-600 dark:text-pink-400">
                         {t.nama}

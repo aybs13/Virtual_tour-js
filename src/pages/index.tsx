@@ -1,105 +1,105 @@
-"use client";
-import { motion } from "framer-motion";
-import Navbar from "../components/Navbar";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, Compass, Info, Smartphone } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+const TRADISI = [
+  {
+    img: "/images/manene.jpg",
+    title: "Ma'nene'",
+    text: "Setiap beberapa tahun, keluarga di Baruppu' membersihkan dan mengganti pakaian jenazah leluhur sebagai bentuk kasih yang tidak putus oleh kematian.",
+  },
+  {
+    img: "/images/mangrara.jpg",
+    title: "Mangrara Banua",
+    text: "Upacara syukur saat Tongkonan selesai dibangun atau dipugar, ditandai doa adat, tarian, dan jamuan untuk seluruh rumpun keluarga.",
+  },
+  {
+    img: "/images/hero-tongkonan.jpg",
+    title: "Tongkonan",
+    text: "Rumah adat beratap perahu yang menjadi pusat keluarga besar. Ukiran pa'ssura' di dindingnya menyimpan pesan tentang hidup dan alam.",
+  },
+];
+
+const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6 } };
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-black">
-      {/* Background Orbs */}
-      <div className="absolute w-[600px] h-[600px] bg-purple-300 dark:bg-purple-900 rounded-full top-[-100px] left-[-100px] opacity-20 animate-pulse blur-3xl"></div>
-      <div className="absolute w-[400px] h-[400px] bg-pink-300 dark:bg-pink-900 rounded-full bottom-[-150px] right-[-100px] opacity-20 animate-pulse blur-2xl"></div>
+    <>
+      <header className="relative min-h-[92vh] overflow-hidden text-white">
+        <Image src="/images/hero-tongkonan.jpg" alt="Deretan Tongkonan di Toraja Utara" fill priority className="object-cover" sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-black/85" />
+        <Navbar overlay />
+        <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-5 pb-20">
+          <motion.div {...fade} className="max-w-2xl">
+            <p className="eyebrow !text-ochre-300">Baruppu&apos; · Toraja Utara</p>
+            <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] md:text-7xl">Masuki tradisi Toraja dalam 360°.</h1>
+            <p className="mt-5 text-lg text-white/85 md:text-xl">
+              Jelajahi Tongkonan dan ritual adat Baruppu&apos; dari mana saja. Geser panorama, sentuh titik informasi, dan dengarkan cerita di balik setiap tradisi.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/tour" className="btn-primary text-base">Mulai tur virtual <ArrowRight size={18} /></Link>
+              <Link href="#tradisi" className="btn-light text-base">Kenali tradisinya</Link>
+            </div>
+          </motion.div>
+        </div>
+      </header>
 
-      <Navbar />
-
-      {/* Hero Section */}
-      <section className="flex flex-col-reverse md:flex-row items-center justify-center px-6 md:px-20 py-24 gap-12 flex-grow relative z-10">
-        <motion.div
-          initial={{ x: -60, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="max-w-lg text-center md:text-left"
-        >
-          <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 mb-6 leading-tight">
-            Virtual Tour Tradisi Budaya Baruppu’
-          </h1>
-          <p className="text-gray-800 dark:text-gray-300 mb-6 text-lg leading-relaxed">
-            Jelajahi kekayaan budaya Toraja secara interaktif. Rasakan
-            keindahan <span className="font-semibold text-pink-500">Patane</span> dan kemegahan <span className="font-semibold text-purple-500">Tongkonan</span> melalui tur 360° yang memukau dan edukatif.
-          </p>
-          <Link href="/tour">
-            <button className="px-6 py-3 text-lg font-semibold rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-200">
-              Mulai Virtual Tour
-            </button>
-          </Link>
-        </motion.div>
-
-        <motion.div
-          initial={{ x: 60, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="w-full md:w-1/2 flex justify-center"
-        >
-          <Image
-            src="/images/manene.jpg"
-            alt="Ilustrasi tradisi Manene dari Baruppu Toraja"
-            width={500}
-            height={350}
-            className="rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700 max-h-[350px] object-cover"
-            priority
-          />
-        </motion.div>
-      </section>
-
-      {/* Fitur Section */}
-      <section
-        id="fitur"
-        className="relative z-10 py-20 px-6 md:px-20 bg-white dark:bg-gray-900"
-      >
-        <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-gray-100 mb-14">
-          Fitur Unggulan
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+      <main>
+        <section className="mx-auto grid max-w-6xl gap-6 px-5 py-20 md:grid-cols-3">
           {[
-            {
-              title: "Tur 360° Interaktif",
-              desc: "Navigasi bebas dalam panorama budaya khas Baruppu’.",
-            },
-            {
-              title: "Info Tradisi Interaktif",
-              desc: "Penjelasan budaya dan makna tradisi langsung pada panorama yang ditampilkan.",
-            },
-            {
-              title: "Akses Multi-Perangkat",
-              desc: "Dapat diakses dari HP, tablet, dan desktop dengan performa optimal.",
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={i}
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
-              viewport={{ once: true }}
-              className="bg-gradient-to-br from-pink-50 to-purple-100 dark:from-gray-800 dark:to-gray-700 p-8 rounded-2xl shadow-md border border-gray-200 dark:border-gray-600 transition-transform hover:shadow-lg"
-            >
-              <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">
-                {item.title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                {item.desc}
-              </p>
+            { Icon: Compass, t: "Bergerak bebas", d: "Seret atau gerakkan ponsel untuk melihat ke segala arah, lalu pindah antar lokasi dengan satu sentuhan." },
+            { Icon: Info, t: "Titik cerita", d: "Ikon informasi di dalam panorama membuka penjelasan dan foto tiap tradisi tepat di tempatnya." },
+            { Icon: Smartphone, t: "Di perangkat apa pun", d: "Berjalan di ponsel, tablet, dan laptop tanpa aplikasi tambahan." },
+          ].map(({ Icon, t, d }, i) => (
+            <motion.div key={t} {...fade} transition={{ duration: 0.5, delay: i * 0.1 }} className="card p-6">
+              <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-ochre-100 text-toraja-600 dark:bg-ochre-900/40 dark:text-ochre-300"><Icon size={22} /></div>
+              <h2 className="text-lg font-bold">{t}</h2>
+              <p className="mt-1 text-stone-600 dark:text-stone-400">{d}</p>
             </motion.div>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="text-center py-6 text-gray-600 dark:text-gray-400 text-sm relative z-10">
-        © {new Date().getFullYear()} Virtual Tour Baruppu’ | Tradisi Budaya Toraja
-      </footer>
-    </div>
+        <section id="tradisi" className="border-y border-stone-200 bg-white py-20 dark:border-stone-800 dark:bg-stone-950">
+          <div className="mx-auto max-w-6xl px-5">
+            <p className="eyebrow">Yang akan Anda temui</p>
+            <h2 className="mt-2 max-w-2xl font-display text-3xl font-bold md:text-4xl">Tradisi yang masih hidup di Baruppu&apos;</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {TRADISI.map((t, i) => (
+                <motion.article key={t.title} {...fade} transition={{ duration: 0.5, delay: i * 0.1 }} className="card overflow-hidden">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={t.img} alt={t.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-display text-xl font-bold">{t.title}</h3>
+                    <p className="mt-2 text-stone-600 dark:text-stone-400">{t.text}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-20">
+          <div className="card grid items-center gap-8 overflow-hidden p-8 md:grid-cols-[1.2fr_1fr] md:p-12">
+            <div>
+              <p className="eyebrow">Siap berangkat?</p>
+              <h2 className="mt-2 font-display text-3xl font-bold md:text-4xl">Mulai dari halaman Tongkonan.</h2>
+              <p className="mt-3 text-stone-600 dark:text-stone-400">Tur dimulai di pelataran Tongkonan Baruppu&apos;. Di akhir perjalanan, bagikan kesan Anda lewat testimoni.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/tour" className="btn-primary">Mulai tur <ArrowRight size={18} /></Link>
+                <Link href="/testimoni" className="btn-ghost">Baca testimoni</Link>
+              </div>
+            </div>
+            <div className="relative aspect-video overflow-hidden rounded-2xl">
+              <Image src="/images/panorama2.png" alt="Cuplikan panorama Baruppu'" fill className="object-cover" sizes="(min-width: 768px) 40vw, 100vw" />
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

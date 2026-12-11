@@ -1,0 +1,10 @@
+export default function Logo({ className = "h-9 w-9" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M3 15 C12 7, 28 7, 37 15 L33 17 C26 12, 14 12, 7 17 Z" fill="#9b2226" />
+      <rect x="10" y="17" width="20" height="11" rx="1.5" fill="currentColor" />
+      <path d="M12 20h16M12 24h16" stroke="#d4a03a" strokeWidth="1.6" />
+      <path d="M12 28v7M20 28v7M28 28v7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}

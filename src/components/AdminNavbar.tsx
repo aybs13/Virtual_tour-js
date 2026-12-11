@@ -1,77 +1,54 @@
-"use client";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { LayoutDashboard, Image as ImageIcon, MapPin, MessageSquare, LogOut, Moon, Sun, ExternalLink } from "lucide-react";
+import Logo from "./Logo";
+import { useDarkMode } from "@/hooks/useDarkMode";
+import { useAdmin } from "@/hooks/useAdmin";
 
+const LINKS = [
+  { href: "/admin/dashboard", label: "Dashboard", Icon: LayoutDashboard },
+  { href: "/admin/panorama", label: "Panorama", Icon: ImageIcon },
+  { href: "/admin/tradisi", label: "Tradisi", Icon: MapPin },
+  { href: "/admin/testimoni", label: "Testimoni", Icon: MessageSquare },
+];
+
+/** Admin navigation. Also redirects to the login page when the session is missing. */
 export default function AdminNavbar() {
-  const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const { pathname, replace } = useRouter();
+  const { dark, toggle } = useDarkMode();
+  const { admin } = useAdmin(true);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("darkMode") === "true";
-    setDarkMode(saved);
-    document.documentElement.classList.toggle("dark", saved);
-  }, []);
-
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem("darkMode", String(newMode));
-    document.documentElement.classList.toggle("dark", newMode);
+  const logout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    replace("/admin/login");
   };
-
-  const goTo = (path: string) => {
-    setMenuOpen(false);
-    router.push(path);
-  };
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    router.push("/");
-  };
-
-  const active = (path: string) =>
-    router.pathname === path ? "text-pink-500 font-bold" : "hover:text-pink-500";
 
   return (
-    <motion.nav
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-gray-900/90 text-gray-800 dark:text-white shadow-lg sticky top-0 z-50 rounded-b-2xl"
-    >
-      <h1 onClick={() => goTo("/admin/dashboard")} className="text-2xl font-bold text-pink-500 cursor-pointer">🛠 Admin Panel</h1>
-
-      <div className="hidden md:flex gap-4 items-center">
-        <button onClick={() => goTo("/admin/dashboard")} className={active("/admin/dashboard")}>📊 Dashboard</button>
-        <button onClick={() => goTo("/admin/panorama")} className={active("/admin/panorama")}>🏞 Panorama</button>
-        <button onClick={() => goTo("/admin/tradisi")} className={active("/admin/tradisi")}>🏺 Tradisi</button>
-        <button onClick={() => goTo("/admin/testimoni")} className={active("/admin/testimoni")}>⭐ Testimoni</button>
-        <button onClick={toggleDarkMode} className="px-3 py-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-sm font-semibold shadow-md hover:opacity-90 transition">
-          {darkMode ? "☀ Light" : "🌙 Dark"}
-        </button>
-        <button onClick={logout} className="px-3 py-1 rounded-full bg-gradient-to-r from-red-500 to-pink-600 text-white text-sm font-semibold shadow-md hover:opacity-90 transition">
-          🚪 Logout
-        </button>
-      </div>
-
-      <div className="md:hidden">
-        <button onClick={() => setMenuOpen(!menuOpen)} className="text-2xl text-pink-500">☰</button>
-      </div>
-
-      {menuOpen && (
-        <div className="absolute top-16 right-4 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 flex flex-col gap-2 md:hidden text-gray-800 dark:text-white">
-          <button onClick={() => goTo("/admin/dashboard")}>📊 Dashboard</button>
-          <button onClick={() => goTo("/admin/panorama")}>🏞 Panorama</button>
-          <button onClick={() => goTo("/admin/tradisi")}>🏺 Tradisi</button>
-          <button onClick={() => goTo("/admin/testimoni")}>⭐ Testimoni</button>
-          <button onClick={() => { toggleDarkMode(); setMenuOpen(false); }} className="px-3 py-1 rounded bg-gradient-to-r from-pink-500 to-purple-500 text-white">
-            {darkMode ? "☀ Light" : "🌙 Dark"}
-          </button>
-          <button onClick={logout} className="mt-2 px-3 py-1 rounded bg-gradient-to-r from-red-500 to-pink-600 text-white">🚪 Logout</button>
+    <nav className="sticky top-0 z-50 border-b border-stone-800 bg-ink text-stone-200">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5">
+        <Link href="/admin/dashboard" className="flex items-center gap-2 font-display text-lg font-bold text-white">
+          <Logo className="h-8 w-8 text-white" /> Admin
+        </Link>
+        <div className="flex flex-1 gap-1 overflow-x-auto">
+          {LINKS.map(({ href, label, Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                pathname.startsWith(href) ? "bg-toraja-600 text-white" : "text-stone-300 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <Icon size={16} /> <span className="hidden sm:inline">{label}</span>
+            </Link>
+          ))}
         </div>
-      )}
-    </motion.nav>
+        <span className="hidden text-sm text-stone-400 lg:inline">{admin}</span>
+        <Link href="/" className="rounded-lg p-2 hover:bg-white/10" aria-label="Lihat situs"><ExternalLink size={18} /></Link>
+        <button onClick={toggle} className="rounded-lg p-2 hover:bg-white/10" aria-label="Ganti tema">{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+        <button onClick={logout} className="flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm font-semibold hover:bg-white/10">
+          <LogOut size={16} /> <span className="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </nav>
   );
 }

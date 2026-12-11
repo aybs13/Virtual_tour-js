@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/components/AdminNavbar";
 import toast, { Toaster } from "react-hot-toast";
@@ -110,7 +109,7 @@ export default function TradisiAdmin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-black">
+    <div className="min-h-screen bg-[#faf7f2] dark:bg-[#120d0b]">
       <Toaster />
       <AdminNavbar />
 

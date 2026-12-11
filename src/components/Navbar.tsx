@@ -1,84 +1,78 @@
-"use client";
-import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import Logo from "./Logo";
+import { useDarkMode } from "@/hooks/useDarkMode";
+import { useAdmin } from "@/hooks/useAdmin";
 
-export default function Navbar() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const router = useRouter();
+const LINKS = [
+  { href: "/tour", label: "Tur 360°" },
+  { href: "/#tradisi", label: "Tradisi" },
+  { href: "/testimoni", label: "Testimoni" },
+];
 
-  // Load dark mode setting from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem("darkMode") === "true";
-    setDarkMode(saved);
-    document.documentElement.classList.toggle("dark", saved);
-  }, []);
+export default function Navbar({ overlay = false }: { overlay?: boolean }) {
+  const { dark, toggle } = useDarkMode();
+  const { admin } = useAdmin();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useRouter();
 
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    localStorage.setItem("darkMode", String(newMode));
-    document.documentElement.classList.toggle("dark", newMode);
-  };
+  const base = overlay
+    ? "absolute inset-x-0 top-0 z-50 text-white"
+    : "sticky top-0 z-50 border-b border-stone-200/70 bg-[#faf7f2]/85 backdrop-blur-md dark:border-stone-800 dark:bg-[#120d0b]/85";
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setIsAdmin(!!token);
-  }, []);
-
-  const goTo = (path: string) => {
-    setMenuOpen(false);
-    router.push(path);
-  };
+  const links = admin ? [...LINKS, { href: "/admin/dashboard", label: "Admin" }] : LINKS;
 
   return (
-    <motion.nav
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg sticky top-0 z-50 rounded-b-2xl"
-    >
-      <h1
-        onClick={() => goTo("/")}
-        className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500 cursor-pointer hover:scale-105 transition"
-      >
-        VirtualTour Toraja
-      </h1>
-
-      {/* Desktop Menu */}
-      <div className="hidden md:flex gap-4 items-center">
-        <button onClick={() => goTo("/tour")} className="px-4 py-2 rounded-full text-sm font-semibold hover:bg-pink-100 dark:hover:bg-gray-700 transition">🏞 Virtual Tour</button>
-        <button onClick={() => goTo("/testimoni")} className="px-4 py-2 rounded-full text-sm font-semibold hover:bg-pink-100 dark:hover:bg-gray-700 transition">⭐ Testimoni</button>
-        {isAdmin && (
-          <button onClick={() => goTo("/admin/dashboard")} className="px-4 py-2 rounded-full text-sm font-semibold hover:bg-pink-100 dark:hover:bg-gray-700 transition">🛠 Admin</button>
-        )}
-        <button onClick={toggleDarkMode} className="px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-sm font-semibold shadow-md hover:opacity-90 transition">
-          {darkMode ? "☀ Light" : "🌙 Dark"}
-        </button>
-      </div>
-
-      {/* Mobile Toggle */}
-      <div className="md:hidden">
-        <button onClick={() => setMenuOpen(!menuOpen)} className="text-2xl text-pink-600 dark:text-pink-400 transition-transform">
-          {menuOpen ? "✖" : "☰"}
-        </button>
-      </div>
-
-      {/* Dropdown Mobile */}
-      {menuOpen && (
-        <div className="absolute top-16 right-4 bg-white dark:bg-gray-800 shadow-lg rounded-xl p-4 flex flex-col gap-3 md:hidden w-48">
-          <button onClick={() => goTo("/tour")} className="text-left hover:text-pink-600 dark:hover:text-pink-400 transition">🏞 Virtual Tour</button>
-          <button onClick={() => goTo("/testimoni")} className="text-left hover:text-pink-600 dark:hover:text-pink-400 transition">⭐ Testimoni</button>
-          {isAdmin && (
-            <button onClick={() => goTo("/admin/dashboard")} className="text-left hover:text-pink-600 dark:hover:text-pink-400 transition">🛠 Admin</button>
+    <nav className={base}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+        <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold">
+          <Logo className={`h-9 w-9 ${overlay ? "text-white" : "text-ink dark:text-stone-100"}`} />
+          Baruppu&apos; 360
+        </Link>
+        <div className="hidden flex-1 gap-1 md:flex">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                pathname === l.href
+                  ? overlay ? "bg-white/15" : "bg-white text-ink shadow-sm dark:bg-stone-900 dark:text-stone-100"
+                  : overlay ? "text-white/85 hover:bg-white/10" : "text-stone-600 hover:text-ink dark:text-stone-300 dark:hover:text-white"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            onClick={toggle}
+            aria-label={dark ? "Mode terang" : "Mode gelap"}
+            className={`rounded-lg p-2 transition ${overlay ? "hover:bg-white/10" : "hover:bg-white dark:hover:bg-stone-900"}`}
+          >
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          {pathname !== "/tour" && (
+            <Link href="/tour" className="btn-primary hidden px-4 py-2 text-sm sm:inline-flex">
+              Mulai tur
+            </Link>
           )}
-          <button onClick={() => { toggleDarkMode(); setMenuOpen(false); }} className="mt-2 px-3 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white text-sm font-semibold shadow-md hover:opacity-90 transition">
-            {darkMode ? "☀ Light" : "🌙 Dark"}
+          <button className="rounded-lg p-2 md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
+      </div>
+      {open && (
+        <div className="mx-4 mb-3 flex flex-col gap-1 rounded-2xl bg-white p-3 text-ink shadow-lg dark:bg-stone-900 dark:text-stone-100 md:hidden">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-semibold hover:bg-stone-100 dark:hover:bg-stone-800">
+              {l.label}
+            </Link>
+          ))}
+        </div>
       )}
-    </motion.nav>
+    </nav>
   );
 }
